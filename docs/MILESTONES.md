@@ -17,10 +17,10 @@ Status: achieved
 
 Outcome: `examples/demo-bucket/` のサンプル doc 12 件と `config/kb.yml` が git で追跡され、demo 関連テストと CI demo-smoke が再び信頼できる状態になる
 Acceptance: `python -m pytest tests/test_demo.py -q` が green であること。`git ls-files examples/demo-bucket | wc -l` が README のみ（1）より多いこと
-Evidence: pending — 現状は `.gitignore` のグローバル `records/` `config/` `inbox/` パターンにより未コミット（`git log --all -- examples/demo-bucket/` に追加コミットなし、2026-10-24 確認）
-Status: planned
-依存: なし（最優先の着手項目）
-次の作業: `.gitignore` 該当パターンをリポルート固定（`/records/` 等）にして実ファイルを `git add` し、上記 Acceptance で検証する（約 30 分）
+Evidence: `.gitignore` はリポルート固定（`/records/` 等）済みで demo-bucket fixtures を追跡（`git ls-files examples/demo-bucket` = 18 件） / `python -m pytest tests/test_demo.py -q` = 15 passed（2026-12-11、commit 12c7dc38 worktree で実行）
+Status: achieved
+依存: なし
+次の作業: なし（次は MS-003 → Work SELF-CORPUS-001）
 
 ## MS-003: 自己 corpus 構築スクリプトの作成（GOAL.md 完了基準 1）
 
@@ -30,6 +30,11 @@ Evidence: pending
 Status: planned
 依存: なし（MS-002 と並行可）
 次の作業: `bin/build-self-corpus.sh` を新設する（GOAL.md 完了基準 1 の原文に従う）
+
+### Work SELF-CORPUS-001
+Status: ready
+Task: `bin/build-self-corpus.sh` を新設する。kb-tools 自身のリポジトリの md / txt 系ファイル（`README.md` / `docs/*.md` / `DESIGN.md` / `FEEDBACK_LOOP.md` / `GOAL.md` / `CLAUDE.md` 等）を列挙して `~/kb-self-corpus` に `kb init` し、差分のみ ingest する idempotent なスクリプトにする（docs/GOAL.md 完了基準 1 の原文に従う）
+Acceptance: `bash bin/build-self-corpus.sh` を 2 回連続実行し、2 回目の ingest 差分が 0 件で終了コード 0 になること
 
 ## MS-004: 自己 corpus の分析完走と QC4 100%（GOAL.md 完了基準 2）
 

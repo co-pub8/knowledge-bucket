@@ -7,6 +7,8 @@
 
 優先順位: `SYSTEM_CONSTITUTION.md` > `PURPOSE.md` > `adr/ADR-*.md` > `AGENTS.md`。
 
+共通ファイル・運用手順の役割・適用条件・skill呼出契約は [tas-repository-standard `registry/standards.yaml`](https://github.com/jinno0/tas-repository-standard/blob/main/registry/standards.yaml) が正本。標準の維持・適用は [`repository-standard-maintenance` skill](https://github.com/jinno0/tas-repository-standard/blob/main/skills/repository-standard-maintenance/SKILL.md) に従い、worker 向け手順は `docs/DOT.md`、現在の標的と次の一手は `docs/GOAL.md` / `docs/MILESTONES.md` を参照する。
+
 ---
 
 ## §1 最優先ルール —— 着手した作業は最後まで `main` まで届ける
