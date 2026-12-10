@@ -37,6 +37,16 @@ kb-tools は **自分の corpus で fine-tune したモデルで自分の分析�
 
 ---
 
+## Active Goal
+
+自己 corpus でのフィードバックループ 1 サイクル完走（上記「現在の標的」の完了基準 1-7）。
+
+## Next Action
+
+Milestone Work: [SELF-CORPUS-001](MILESTONES.md#work-self-corpus-001)
+
+---
+
 ## 設計原則
 
 - **計測可能性 > 自動化**。改善が数字で見えない自動化は作らない
