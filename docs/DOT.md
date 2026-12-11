@@ -26,6 +26,7 @@
 - 秘密情報（`.env`・トークン・認証情報）の読み出し・コミット禁止。本番 API の実呼び出しはせずモックで検証する。
 - push / force-push / 履歴改変 / タグ・リリース / deploy は worker 権限外（`LOOP.md` 禁止事項）。
 - `git add` は変更ファイルのみ（`-A`・`.` は禁止）。未コミットのまま残さない。
+- commit-msg guard（`tools/commit_guard.py` + `COMMIT_GUARD.json`）が tracked entrypoints（`README.md` / `PURPOSE.md` / `REPO_ENVIRONMENT.json` / `docs/DOT.md` / `tools/commit_guard.py` と `docs/GOAL.md`+`docs/MILESTONES.md` の pair）を保護する。これらを削除する commit はブロックされる。
 - `docs/GOAL.md` 等の driver 管理文書は、assigned mission が明示した場合のみ編集する。
 
 ## Handoff
