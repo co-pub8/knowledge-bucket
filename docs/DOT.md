@@ -11,7 +11,8 @@
 
 ## Current ready work
 
-- `SELF-CORPUS-001`（MS-003、`docs/MILESTONES.md`）: `bin/build-self-corpus.sh` を新設し、kb-tools 自身の md/txt を `~/kb-self-corpus` へ idempotent に `kb init` / ingest する。
+- 対象ID: Plan `PLAN-SELF-LOOP-1`（`ORDER.md`「事業ゴールと計画IDの対応」）→ Work `SELF-CORPUS-001`（MS-003、`docs/MILESTONES.md`）。`docs/GOAL.md` `## Next Action` も同じ Work を指す。
+- `SELF-CORPUS-001`: `bin/build-self-corpus.sh` を新設し、kb-tools 自身の md/txt を `~/kb-self-corpus` へ idempotent に `kb init` / ingest する。
 
 ## Setup / commands
 

@@ -4,6 +4,16 @@
 本文件は実行用の分解であり、完了基準を重複管理しない（MS 番号 → 既存文書の該当節を参照で保持する）。
 各項目の `Status` は planned / in_progress / verifying / achieved / blocked。達成判定は Evidence の確認コマンドで行う。
 
+## Plan ID と Work ID
+
+|Plan ID|計画ノード|Work IDs|
+|---|---|---|
+|PLAN-SELF-LOOP-1|[ORDER.md](../ORDER.md) 第1段階 — 自己corpusループ1サイクル（MS-003〜MS-009）|SELF-CORPUS-001（ready）|
+|PLAN-DOGFOOD-2|[ORDER.md](../ORDER.md) 第2段階 — 2周連続改善証明（MS-010）|未分割（MS-008 着地後に分解）|
+|PLAN-EXPAND-LATER|[ORDER.md](../ORDER.md) 標的達成後（MS-011〜MS-013）|未分割（着手条件成立時に分解）|
+
+Plan ID は [ORDER.md](../ORDER.md)「事業ゴールと計画IDの対応」が正本。canonical plan が適用される Work カードは `Plan Ref` でこの表の Plan ID を一つだけ指す。Work 未分割の計画ノードは着手条件成立時に Work カードへ分解する。
+
 ## MS-001: フィードバックループ基盤の実装（Phase 13-15）
 
 Outcome: `kb models` / `kb finetune` / `kb evaluate` / `kb improve run` と demo パイプラインにより、ループの全工程がローカルで動作する
@@ -33,6 +43,7 @@ Status: planned
 
 ### Work SELF-CORPUS-001
 Status: ready
+Plan Ref: PLAN-SELF-LOOP-1
 Task: `bin/build-self-corpus.sh` を新設する。kb-tools 自身のリポジトリの md / txt 系ファイル（`README.md` / `docs/*.md` / `DESIGN.md` / `FEEDBACK_LOOP.md` / `GOAL.md` / `CLAUDE.md` 等）を列挙して `~/kb-self-corpus` に `kb init` し、差分のみ ingest する idempotent なスクリプトにする（docs/GOAL.md 完了基準 1 の原文に従う）
 Acceptance: `bash bin/build-self-corpus.sh` を 2 回連続実行し、2 回目の ingest 差分が 0 件で終了コード 0 になること
 
