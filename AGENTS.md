@@ -11,14 +11,15 @@
 
 ---
 
-## §1 最優先ルール —— 着手した作業は最後まで `main` まで届ける
+## §1 着手した作業は検証・PR handoffまで届ける
 
-作業ツリーと index は**共有資源**です。バックグラウンドの driver / make-run / subagent が**同時に commit し得る**前提で動きます。
+作業ツリーと index は共有資源です。並行作業を保全し、自分の変更だけを扱います。
 
-1. **即 commit**。verify-done したら同ターンで commit。「path 指示を待つ」＝「放棄」。
-2. **path 隔離 add**。`git add <自作業ファイル>` のみ。`git add -A` / `git add .` は**禁止**（他エージェントの in-flight 作業を巻き込む）。
-3. **同ターン push**。commit → `git push` まで1ターンで完結。未 push の local commit は「届いていない」。
-4. **「完了」の定義** = 検証緑 **かつ** `main` 反映済み。「実装したが commit していない」は**未完了**。
+1. 受入条件に必要な確認を行い、同じ作業ターンで path-scoped commit を作る。
+2. git add は自作業ファイルだけにする。git add -A / git add . は使わない。
+3. 設定済み TAS publish route で topic branch を公開し、通常は非 draft PR が既存 merge scope に入ったことを確認する。default branch へ直接 push しない。
+4. 即時 merge は task が明示した場合だけ既存 TAS route で行う。force-push や認証・remote・scope の迂回は行わない。
+5. 明示 local-only / draft-only 指定や実在 gate は守り、未解決の変更を作業ツリーに残さない。
 
 ### sweep（`make-run`）の実態 —— 未 commit 放置は吸収される
 
@@ -81,6 +82,5 @@ make lint          # 静的解析（実コマンドを確認）
 
 ## §7 報告
 
-- **日本語で**報告する。
-- 完了基準を明示: 「何を変更したか・検証結果（件数）・`main` 反映状況・残課題」。
-- 「実装したが未 commit」「push していない」は**未完了**として報告しない（§1）。
+- 日本語で報告する。
+- 何を変更したか、検証結果、PR / handoff 状態、残課題を明示する。merge 完了を通常の作業側完了条件にしない。
