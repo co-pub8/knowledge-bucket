@@ -6,6 +6,10 @@ Long-term compressed context for goal-driven development.
 
 See `docs/GOAL.md`.
 
+## Long-term Plan
+
+See [docs/GOAL_LONG_TERM.md](../GOAL_LONG_TERM.md).
+
 ## Current Focus
 
 Use `docs/MEMO.txt` for short-term state.

@@ -2,13 +2,13 @@
   "schema_version": 1,
   "verified_at": "2026-12-11T10:35:00Z",
   "long_term": {
-    "summary": "自己強化型ナレッジ管理システムkb-toolsの長期計画。正本(不変ID付きMarkdown)と再生成可能キャッシュの原則下で、第1段階=自己corpusでのフィードバックループ1サイクル完走、第2段階=2周連続改善のe2e証明、以後corpus拡大・規模化・Web UI刷新。全段階はGOVERNANCEの完全プライベート制約内で進める。",
-    "source": "ORDER.md",
-    "source_hash": "git-blob:ab3510fa61a47f10224a1b91fe23611133278857",
-    "updated_at": "2026-12-11"
+    "summary": "\u81ea\u5df1\u5f37\u5316\u578b\u30ca\u30ec\u30c3\u30b8\u7ba1\u7406\u30b7\u30b9\u30c6\u30e0kb-tools\u306e\u9577\u671f\u8a08\u753b\u3002\u6b63\u672c(\u4e0d\u5909ID\u4ed8\u304dMarkdown)\u3068\u518d\u751f\u6210\u53ef\u80fd\u30ad\u30e3\u30c3\u30b7\u30e5\u306e\u539f\u5247\u4e0b\u3067\u3001\u7b2c1\u6bb5\u968e=\u81ea\u5df1corpus\u3067\u306e\u30d5\u30a3\u30fc\u30c9\u30d0\u30c3\u30af\u30eb\u30fc\u30d71\u30b5\u30a4\u30af\u30eb\u5b8c\u8d70\u3001\u7b2c2\u6bb5\u968e=2\u5468\u9023\u7d9a\u6539\u5584\u306ee2e\u8a3c\u660e\u3001\u4ee5\u5f8ccorpus\u62e1\u5927\u30fb\u898f\u6a21\u5316\u30fbWeb UI\u5237\u65b0\u3002\u5168\u6bb5\u968e\u306fGOVERNANCE\u306e\u5b8c\u5168\u30d7\u30e9\u30a4\u30d9\u30fc\u30c8\u5236\u7d04\u5185\u3067\u9032\u3081\u308b\u3002",
+    "source": "docs/GOAL_LONG_TERM.md",
+    "source_hash": "git-blob:2e8ab47bd567c6c42864251b497a051ee70c8592",
+    "updated_at": "2026-12-21"
   },
   "short_term": {
-    "summary": "kb-tools自身のcorpusで kb init→analyze→sft→外部fine-tune→evaluate→improve の1サイクルを完走し、run_idをFEEDBACK_LOOP.md §11に記録する(GOAL.md完了基準1-7)。",
+    "summary": "kb-tools\u81ea\u8eab\u306ecorpus\u3067 kb init\u2192analyze\u2192sft\u2192\u5916\u90e8fine-tune\u2192evaluate\u2192improve \u306e1\u30b5\u30a4\u30af\u30eb\u3092\u5b8c\u8d70\u3057\u3001run_id\u3092FEEDBACK_LOOP.md \u00a711\u306b\u8a18\u9332\u3059\u308b(GOAL.md\u5b8c\u4e86\u57fa\u6e961-7)\u3002",
     "source": "docs/GOAL.md",
     "source_hash": "git-blob:a9a51b6e7d8aa840e33507584eecc78b0f1f439f",
     "updated_at": "2026-12-11",

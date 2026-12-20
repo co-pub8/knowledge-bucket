@@ -1,5 +1,11 @@
 # GoalDev Log
 
+## 2026-12-21: durable plan separated from short-term order
+
+- **What**: Added docs/GOAL_LONG_TERM.md for durable outcomes, dependencies, evidence and revision criteria. ORDER.md now carries short-term priorities and constraints. Existing Plan IDs and the SELF-CORPUS-001 pointer remain in force.
+- **Verification**: The pinned check_agents_wiring.py --plans check returned 0. Local Markdown links and the three-line ready Work structure passed. The tracked commit guard runner and rule file matched the supplied pinned blobs.
+- **Scope**: No product implementation or Work status changed; the product suite was not rerun.
+
 Append durable decisions and completed goal progress here.
 
 ## 2026-06-07: Phase 1 foundation committed

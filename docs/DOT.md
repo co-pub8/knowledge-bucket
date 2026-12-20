@@ -1,37 +1,44 @@
 # DOT — knowledge-bucket worker instructions
 
-このファイルは TAS repository standard（`tas-repository-standard` `registry/standards.yaml`）の canonical worker guidance。通常の worker はこの文書と `docs/GOAL.md` の `## Next Action` ポインタに従って作業する。
+このファイルは TAS repository standard の canonical worker guidance。worker は [docs/GOAL.md](GOAL.md) の唯一の Next Action、[docs/MILESTONES.md](MILESTONES.md) の対応 Work、[ORDER.md](../ORDER.md) の短期優先順に従う。長期アウトカムは [docs/GOAL_LONG_TERM.md](GOAL_LONG_TERM.md) を参照する。
 
 ## Scope
 
-- リポジトリ: `knowledge-bucket`（`kb-tools`）— local-first・Markdown ネイティブのナレッジ bucket CLI（src/ layout、pytest、ruff）。
-- 正本の優先順位: `SYSTEM_CONSTITUTION.md`（不変原則）> `PURPOSE.md`（目的・非目標）> `ORDER.md`（長期計画）> `docs/GOAL.md` / `docs/MILESTONES.md`（実行分解）。
-- 実行するのは `docs/GOAL.md` `## Next Action` が指す `docs/MILESTONES.md` の `Status: ready` Work 1 件だけ。Work ID は retry・継続タスクでも維持する。
-- 自律 run の手順・禁止事項は `LOOP.md` が正本（1 run = 1 改善、push・deploy・リリースは禁止）。
+- リポジトリ: knowledge-bucket / kb-tools。Python src layout、pytest、ruff を使う local-first の Markdown knowledge bucket CLI。
+- 目的と不変条件は [SYSTEM_CONSTITUTION.md](../SYSTEM_CONSTITUTION.md)、[PURPOSE.md](../PURPOSE.md)、[GOVERNANCE.md](GOVERNANCE.md) を参照する。
+- 通常の実装作業は GOAL の pointer が指す ready Work 1 件に限る。Work ID は retry や continuation でも維持する。
+- 自律巡回の trigger と stop 条件は [LOOP.md](../LOOP.md) が所有する。依頼された作業は時間目安で途中終了しない。
 
 ## Current ready work
 
-- 対象ID: Plan `PLAN-SELF-LOOP-1`（`ORDER.md`「事業ゴールと計画IDの対応」）→ Work `SELF-CORPUS-001`（MS-003、`docs/MILESTONES.md`）。`docs/GOAL.md` `## Next Action` も同じ Work を指す。
-- `SELF-CORPUS-001`: `bin/build-self-corpus.sh` を新設し、kb-tools 自身の md/txt を `~/kb-self-corpus` へ idempotent に `kb init` / ingest する。
+- Plan: PLAN-SELF-LOOP-1（短期優先順は [ORDER.md](../ORDER.md)、長期計画は [GOAL_LONG_TERM.md](GOAL_LONG_TERM.md)）。
+- Work: SELF-CORPUS-001（MS-003）。GOAL の Next Action もこの Work を指す。
+- Task: bin/build-self-corpus.sh を作り、リポジトリ自身の md / txt 系ファイルを ~/kb-self-corpus に idempotent に init / ingest する。
+- Acceptance: bash bin/build-self-corpus.sh を連続 2 回実行し、2 回目の ingest 差分が 0 件で終了コード 0 になること。
+
+## Procedure for the current Work
+
+- Change site: bin/build-self-corpus.sh。入力一覧はリポジトリ内の対象 md / txt 系ファイルから構成し、生成される .kb cache や一時出力を入力へ含めない。
+- Invariant: 同じ repository state を連続 ingest しても 2 回目に新しい document を追加しない。1 repository は 1 bucket とする。
+- Consumer: ~/kb-self-corpus が後続の analyze / sft / evaluate / improve 手順の入力になる。実 fine-tune は owner が外部で行い、自動化しない。
+- Verification: bash bin/build-self-corpus.sh を 2 回実行する。期待結果は両方の終了コード 0、2 回目の ingest 差分 0 件。
 
 ## Setup / commands
 
-- Install: `pip install -e ".[dev]"`（`pyproject.toml` の `pythonpath=["src"]` により、editable install なしでも pytest は collect 可能）
-- Test: `python -m pytest tests/ -q`（`slow` marker は opt-in。既存テストを壊したまま commit しない）
-- Lint: `ruff check src/ tests/`
-- CI: `.github/workflows/tests.yml` — `ruff check` + `pytest`（3.11-3.13）、demo-smoke（`bash examples/demo.sh --smoke`）、install-smoke
+- Install: pip install -e ".[dev]"。
+- Test: python -m pytest tests/ -q。slow marker は opt-in。
+- Lint: ruff check src/ tests/。
+- CI の test、demo-smoke、install-smoke の定義は [.github/workflows/tests.yml](../.github/workflows/tests.yml) を参照する。
 
 ## Safety boundaries
 
-- 完全プライベート運用: PyPI 公開・外部配布・外部共有は禁止（`docs/GOVERNANCE.md`）。
-- 秘密情報（`.env`・トークン・認証情報）の読み出し・コミット禁止。本番 API の実呼び出しはせずモックで検証する。
-- push / force-push / 履歴改変 / タグ・リリース / deploy は worker 権限外（`LOOP.md` 禁止事項）。
-- `git add` は変更ファイルのみ（`-A`・`.` は禁止）。未コミットのまま残さない。
-- commit-msg guard（`tools/commit_guard.py` + `COMMIT_GUARD.json`）が tracked entrypoints（`README.md` / `PURPOSE.md` / `REPO_ENVIRONMENT.json` / `docs/DOT.md` / `tools/commit_guard.py` と `docs/GOAL.md`+`docs/MILESTONES.md` の pair）を保護する。これらを削除する commit はブロックされる。
-- `docs/GOAL.md` 等の driver 管理文書は、assigned mission が明示した場合のみ編集する。
+- 完全プライベート運用。PyPI 公開、外部配布、外部共有は禁止（[GOVERNANCE.md](GOVERNANCE.md)）。
+- .env、token、credential 等の秘密は読まず、commit しない。本番 API は呼ばず mock で検証する。
+- Commit guard: COMMIT_GUARD.json と tools/commit_guard.py が tracked repository entrypoints と canonical GOAL/MILESTONES pair を保護する。
+- default branch へ直接 push せず、force-push、履歴改変、tag/release、deploy をしない。既存 TAS publish route が認可する通常のコード・文書変更は非 draft PR にして merge scope へ handoff する。即時 merge は依頼が明示した場合だけ既存 TAS route で行う。
 
 ## Handoff
 
-- 変更は path-scoped commit 1 件（Conventional Commits）で残し、公開・merge は既存の PR/CI・landing 担当経路に委ねる。
-- 検証は受入条件に効く最小コマンドで行う。コード変更なら `pytest tests/ -q` と `ruff check src/ tests/`、文書限定の変更なら文書検証で足りる。
-- 受入が確認できたら結果を owning plan（`docs/MILESTONES.md` の該当 Work / MS）に記録し、Work を done/blocked に更新する。完了・残課題は最終出力に記す。
+- 変更は path-scoped commit にまとめ、Conventional Commit message を付ける。git add -A や git add . を使わない。
+- Repository の設定済み TAS publish route で PR を公開し、通常は非 draft PR が既存 TAS merge scope に入ったことを確認して作業側を完了する。task が即時 merge を明示しない限り merge 完了を待たない。
+- 検証は受入条件を直接判定する最小コマンドを使う。コード変更なら repo の test / lint entrypoints、文書限定なら関連文書と pointer を検証する。

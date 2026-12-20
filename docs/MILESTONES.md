@@ -1,6 +1,6 @@
 # Milestones — kb-tools
 
-長期計画の正本は [ORDER.md](../ORDER.md)。現在の標的と完了基準の原文は [GOAL.md](GOAL.md)、ループ実走の証跡は [FEEDBACK_LOOP.md](FEEDBACK_LOOP.md) §11。
+長期計画の正本は [GOAL_LONG_TERM.md](GOAL_LONG_TERM.md)、短期優先順は [ORDER.md](../ORDER.md)。現在の標的と完了基準の原文は [GOAL.md](GOAL.md)、ループ実走の証跡は [FEEDBACK_LOOP.md](FEEDBACK_LOOP.md) §11。
 本文件は実行用の分解であり、完了基準を重複管理しない（MS 番号 → 既存文書の該当節を参照で保持する）。
 各項目の `Status` は planned / in_progress / verifying / achieved / blocked。達成判定は Evidence の確認コマンドで行う。
 
@@ -8,11 +8,11 @@
 
 |Plan ID|計画ノード|Work IDs|
 |---|---|---|
-|PLAN-SELF-LOOP-1|[ORDER.md](../ORDER.md) 第1段階 — 自己corpusループ1サイクル（MS-003〜MS-009）|SELF-CORPUS-001（ready）|
-|PLAN-DOGFOOD-2|[ORDER.md](../ORDER.md) 第2段階 — 2周連続改善証明（MS-010）|未分割（MS-008 着地後に分解）|
-|PLAN-EXPAND-LATER|[ORDER.md](../ORDER.md) 標的達成後（MS-011〜MS-013）|未分割（着手条件成立時に分解）|
+|PLAN-SELF-LOOP-1|[GOAL_LONG_TERM.md](GOAL_LONG_TERM.md) 第1段階 — 自己corpusループ1サイクル（MS-003〜MS-009）|SELF-CORPUS-001（ready）|
+|PLAN-DOGFOOD-2|[GOAL_LONG_TERM.md](GOAL_LONG_TERM.md) 第2段階 — 2周連続改善証明（MS-010）|未分割（MS-008 着地後に分解）|
+|PLAN-EXPAND-LATER|[GOAL_LONG_TERM.md](GOAL_LONG_TERM.md) 標的達成後（MS-011〜MS-013）|未分割（着手条件成立時に分解）|
 
-Plan ID は [ORDER.md](../ORDER.md)「事業ゴールと計画IDの対応」が正本。canonical plan が適用される Work は所属 MS 本体の `Plan Ref` でこの表の Plan ID を一つだけ指す（`### Work <ID>` 直下は TAS ready ゲートの固定3行 `Status:`/`Task:`/`Acceptance:` のみとし、そこへ Plan Ref は置かない）。Work 未分割の計画ノードは着手条件成立時に Work カードへ分解する。
+Plan ID は [GOAL_LONG_TERM.md](GOAL_LONG_TERM.md)「計画IDと認可済み参照」が正本。canonical plan が適用される Work は所属 MS 本体の `Plan Ref` でこの表の Plan ID を一つだけ指す（`### Work <ID>` 直下は TAS ready ゲートの固定3行 `Status:`/`Task:`/`Acceptance:` のみとし、そこへ Plan Ref は置かない）。Work 未分割の計画ノードは着手条件成立時に Work カードへ分解する。
 
 ## MS-001: フィードバックループ基盤の実装（Phase 13-15）
 
