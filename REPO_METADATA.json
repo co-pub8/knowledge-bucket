@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "verified_at": "2026-12-11T10:35:00Z",
+  "verified_at": "2026-12-20T14:05:00Z",
   "long_term": {
     "summary": "自己強化型ナレッジ管理システムkb-toolsの長期計画。正本(不変ID付きMarkdown)と再生成可能キャッシュの原則下で、第1段階=自己corpusでのフィードバックループ1サイクル完走、第2段階=2周連続改善のe2e証明、以後corpus拡大・規模化・Web UI刷新。全段階はGOVERNANCEの完全プライベート制約内で進める。",
-    "source": "ORDER.md",
-    "source_hash": "git-blob:ab3510fa61a47f10224a1b91fe23611133278857",
-    "updated_at": "2026-12-11"
+    "source": "docs/GOAL_LONG_TERM.md",
+    "source_hash": "git-blob:76a22f395eeeaebf02b843e5d6cfab357fc8a9c2",
+    "updated_at": "2026-12-20"
   },
   "short_term": {
-    "summary": "kb-tools自身のcorpusで kb init→analyze→sft→外部fine-tune→evaluate→improve の1サイクルを完走し、run_idをFEEDBACK_LOOP.md §11に記録する(GOAL.md完了基準1-7)。",
-    "source": "docs/GOAL.md",
-    "source_hash": "git-blob:a9a51b6e7d8aa840e33507584eecc78b0f1f439f",
-    "updated_at": "2026-12-11",
+    "summary": "kb-tools自身のcorpusで kb init→analyze→sft→外部fine-tune→evaluate→improve の1サイクルを完走し、run_idをFEEDBACK_LOOP.md §11に記録する（GOAL.md完了基準1-7、Plan PLAN-SELF-LOOP-1、実行入口はdocs/GOAL.md Next ActionのSELF-CORPUS-001）。",
+    "source": "ORDER.md",
+    "source_hash": "git-blob:d1eca203d2e27fa8c9164c91daa8a0c094652a48",
+    "updated_at": "2026-12-20",
     "status": "not_started"
   }
 }

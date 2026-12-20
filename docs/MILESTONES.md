@@ -1,6 +1,6 @@
 # Milestones — kb-tools
 
-長期計画の正本は [ORDER.md](../ORDER.md)。現在の標的と完了基準の原文は [GOAL.md](GOAL.md)、ループ実走の証跡は [FEEDBACK_LOOP.md](FEEDBACK_LOOP.md) §11。
+全体計画（長期計画）の正本は [GOAL_LONG_TERM.md](GOAL_LONG_TERM.md)、短期計画は [ORDER.md](../ORDER.md)。現在の標的と完了基準の原文は [GOAL.md](GOAL.md)、ループ実走の証跡は [FEEDBACK_LOOP.md](FEEDBACK_LOOP.md) §11。
 本文件は実行用の分解であり、完了基準を重複管理しない（MS 番号 → 既存文書の該当節を参照で保持する）。
 各項目の `Status` は planned / in_progress / verifying / achieved / blocked。達成判定は Evidence の確認コマンドで行う。
 

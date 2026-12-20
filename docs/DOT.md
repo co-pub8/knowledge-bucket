@@ -5,13 +5,13 @@
 ## Scope
 
 - リポジトリ: `knowledge-bucket`（`kb-tools`）— local-first・Markdown ネイティブのナレッジ bucket CLI（src/ layout、pytest、ruff）。
-- 正本の優先順位: `SYSTEM_CONSTITUTION.md`（不変原則）> `PURPOSE.md`（目的・非目標）> `ORDER.md`（長期計画）> `docs/GOAL.md` / `docs/MILESTONES.md`（実行分解）。
+- 正本の優先順位: `SYSTEM_CONSTITUTION.md`（不変原則）> `PURPOSE.md`（目的・非目標）> `docs/GOAL_LONG_TERM.md`（全体計画）> `ORDER.md`（短期計画）> `docs/GOAL.md` / `docs/MILESTONES.md`（実行分解）。
 - 実行するのは `docs/GOAL.md` `## Next Action` が指す `docs/MILESTONES.md` の `Status: ready` Work 1 件だけ。Work ID は retry・継続タスクでも維持する。
 - 自律 run の手順・禁止事項は `LOOP.md` が正本（1 run = 1 改善、push・deploy・リリースは禁止）。
 
 ## Current ready work
 
-- 対象ID: Plan `PLAN-SELF-LOOP-1`（`ORDER.md`「事業ゴールと計画IDの対応」）→ Work `SELF-CORPUS-001`（MS-003、`docs/MILESTONES.md`）。`docs/GOAL.md` `## Next Action` も同じ Work を指す。
+- 対象ID: Plan `PLAN-SELF-LOOP-1`（`ORDER.md`「事業ゴールと計画IDの対応」）→ Work [SELF-CORPUS-001](MILESTONES.md#work-self-corpus-001)（MS-003、`docs/MILESTONES.md`）。`docs/GOAL.md` `## Next Action` も同じ Work を指す。
 - `SELF-CORPUS-001`: `bin/build-self-corpus.sh` を新設し、kb-tools 自身の md/txt を `~/kb-self-corpus` へ idempotent に `kb init` / ingest する。
 
 ## Setup / commands
