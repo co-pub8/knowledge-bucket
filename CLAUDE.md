@@ -48,7 +48,8 @@ GOAL.md や個別の指示より優先する。**外部共有禁止・PyPI 公�
 
 - `docs/GOVERNANCE.md` — 最上位ルール
 - `docs/GOAL.md` — 現在の標的とミッション
-- `ORDER.md` — 長期計画の正本（到達点・現状との差・優先順・出口条件）
+- `docs/GOAL_LONG_TERM.md` — 全体計画（長期方針）の正本（段階・到達点・依存・出口条件）
+- `ORDER.md` — 短期計画の正本（Plan ID の対応・順序・制約）
 - `docs/MILESTONES.md` — マイルストーンの実行用分解（ORDER.md / GOAL.md を参照）
 - `REPO_METADATA.json` — 計画メタデータの投影（schema_version=1）
 - `docs/FEEDBACK_LOOP.md` — フィードバックループのプレイブック

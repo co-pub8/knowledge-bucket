@@ -7,7 +7,7 @@
 
 優先順位: `SYSTEM_CONSTITUTION.md` > `PURPOSE.md` > `adr/ADR-*.md` > `AGENTS.md`。
 
-共通ファイル・運用手順の役割・適用条件・skill呼出契約は [tas-repository-standard `registry/standards.yaml`](https://github.com/jinno0/tas-repository-standard/blob/main/registry/standards.yaml) が正本。標準の維持・適用は [`repository-standard-maintenance` skill](https://github.com/jinno0/tas-repository-standard/blob/main/skills/repository-standard-maintenance/SKILL.md) に従い、worker 向け手順は `docs/DOT.md`、現在の標的と次の一手は `docs/GOAL.md` / `docs/MILESTONES.md`、長期計画の正本は `ORDER.md`、自律巡回の実行手順は `LOOP.md` を参照する。
+共通ファイル・運用手順の役割・適用条件・skill呼出契約は [tas-repository-standard `registry/standards.yaml`](https://github.com/jinno0/tas-repository-standard/blob/main/registry/standards.yaml) が正本。標準の維持・適用は [`repository-standard-maintenance` skill](https://github.com/jinno0/tas-repository-standard/blob/main/skills/repository-standard-maintenance/SKILL.md) に従い、worker 向け手順は `docs/DOT.md`、現在の標的と次の一手は `docs/GOAL.md` / `docs/MILESTONES.md`、全体計画（長期計画）の正本は `docs/GOAL_LONG_TERM.md`、短期計画は `ORDER.md`、自律巡回の実行手順は `LOOP.md` を参照する。
 
 ---
 
